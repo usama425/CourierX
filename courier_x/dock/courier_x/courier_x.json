@@ -1,0 +1,47 @@
+{
+ "app": "courier_x",
+ "creation": "2026-12-12 23:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-12 23:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "courier_x",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "package",
+   "link_to": "CX Shipments",
+   "title": "Shipments"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "scan-barcode",
+   "link_to": "CX Operations",
+   "title": "Operations"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "wallet",
+   "link_to": "CX Billing",
+   "title": "Billing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "settings",
+   "link_to": "CX Setup",
+   "title": "Setup"
+  }
+ ]
+}
