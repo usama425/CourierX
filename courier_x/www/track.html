@@ -1,0 +1,37 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block page_content %}
+<div class="cx-web" style="max-width: 640px; margin: 30px auto;">
+	<h1 style="font-size: 26px;">{{ _("Track a parcel") }}</h1>
+	<p class="text-muted">{{ brand }}</p>
+	<form method="GET" action="/track" class="cx-track">
+		<input class="form-control" name="awb" value="{{ awb }}" placeholder="{{ _('Tracking number, e.g. CX000000011') }}" autocomplete="off" autofocus>
+		<button class="btn btn-primary" type="submit">{{ _("Track") }}</button>
+	</form>
+	{% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+	{% if result %}
+	<div class="card" style="padding: 18px 20px; margin-top: 14px;">
+		<div class="cx-big">{{ _(result.status) }}</div>
+		<div style="margin-top: 6px;">
+			<strong>{{ result.awb }}</strong> · {{ result.from_city or "" }} &rarr; {{ result.to_city or "" }} · {{ _("{0} pieces").format(result.pieces or 1) }}
+		</div>
+		{% if result.status == "Delivered" %}
+		<div class="text-muted" style="margin-top: 4px;">{{ _("Delivered on {0}").format(frappe.format_value(result.delivered_at, {"fieldtype": "Datetime"})) }}{% if result.received_by %} · {{ _("received by {0}").format(result.received_by) }}{% endif %}</div>
+		{% elif result.promised_date and result.status not in ("Cancelled", "Returned", "Return to Origin") %}
+		<div class="text-muted" style="margin-top: 4px;">{{ _("Expected by {0}").format(frappe.format_value(result.promised_date, {"fieldtype": "Date"})) }}</div>
+		{% endif %}
+		<div class="cx-timeline">
+			{% for e in result.events %}
+			<div class="cx-event">
+				<div><strong>{{ _(e.status) }}</strong>{% if e.location %} · {{ e.location }}{% endif %}</div>
+				{% if e.note and e.note != e.status %}<div>{{ e.note }}</div>{% endif %}
+				<div class="cx-when">{{ frappe.format_value(e.event_time, {"fieldtype": "Datetime"}) }}</div>
+			</div>
+			{% endfor %}
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

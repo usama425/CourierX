@@ -6,7 +6,7 @@ Run with: bench --site <site> run-tests --app courier_x --module courier_x.tests
 import unittest
 from datetime import date, datetime, time
 
-from courier_x.utils import awb, lifecycle, rates, reconcile, transit
+from courier_x.utils import awb, barcode, lifecycle, rates, reconcile, transit
 
 CARD = {
 	"slabs": [{"upto_kg": 0.5, "rate": 5}, {"upto_kg": 1, "rate": 7}, {"upto_kg": 2, "rate": 10}],
@@ -28,6 +28,19 @@ class TestAWB(unittest.TestCase):
 		self.assertFalse(awb.valid("ZZ000012342", "CX"))
 		self.assertFalse(awb.valid("CXABC", "CX"))
 		self.assertEqual(awb.clean(" cx0000 12342 "), "CX000012342")
+
+
+class TestBarcode(unittest.TestCase):
+	def test_code128(self):
+		self.assertEqual(len(barcode.PATTERNS), 107)
+		self.assertEqual(len(set(barcode.PATTERNS)), 107)
+		self.assertTrue(all(sum(map(int, p)) == 11 for p in barcode.PATTERNS[:106]))
+		# "CX1": C=35, X=56, 1=17; check = (104 + 35 + 2*56 + 3*17) % 103 = 302 % 103 = 96
+		self.assertEqual(barcode.codes("CX1"), [104, 35, 56, 17, 96, 106])
+		self.assertEqual(sum(barcode.modules("CX1")), 11 * 5 + 13)
+		self.assertIn("<rect", barcode.svg("CX1"))
+		with self.assertRaises(ValueError):
+			barcode.codes("é")
 
 
 class TestRates(unittest.TestCase):
@@ -68,6 +81,7 @@ class TestTransit(unittest.TestCase):
 		self.assertEqual(transit.resolve_zone("75100", None, areas), "Metro")
 		self.assertEqual(transit.resolve_zone(None, "lahore", areas), "North")
 		self.assertIsNone(transit.resolve_zone("10000", "Quetta", areas))
+		self.assertEqual(transit.match_area("7550 1", None, areas)["postcode_prefix"], "7550")
 
 	def test_eta_and_sla(self):
 		self.assertEqual(

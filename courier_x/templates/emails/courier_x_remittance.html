@@ -1,0 +1,11 @@
+{% extends "templates/emails/courier_x_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Cash on delivery remittance {0}").format(doc.name) }}</h2>
+<p>{{ _("We have settled the cash collected for {0} parcels delivered up to {1}.").format(doc.lines | length, frappe.format_value(doc.up_to, {"fieldtype": "Date"})) }}</p>
+<table style="border-collapse: collapse; margin: 12px 0;">
+	<tr><td style="padding: 4px 16px 4px 0;">{{ _("Collected") }}</td><td style="text-align: right;">{{ frappe.format_value(doc.collected, {"fieldtype": "Currency", "options": doc.currency}) }}</td></tr>
+	<tr><td style="padding: 4px 16px 4px 0;">{{ _("Charges deducted") }}</td><td style="text-align: right;">{{ frappe.format_value(doc.charges, {"fieldtype": "Currency", "options": doc.currency}) }}</td></tr>
+	<tr><td style="padding: 4px 16px 4px 0; font-weight: 700;">{{ _("Paid to you") }}</td><td style="text-align: right; font-weight: 700;">{{ frappe.format_value(doc.payable, {"fieldtype": "Currency", "options": doc.currency}) }}</td></tr>
+</table>
+{% if doc.payment_reference %}<p>{{ _("Payment reference: {0}").format(doc.payment_reference) }}</p>{% else %}{{ "" }}{% endif %}
+{% endblock %}

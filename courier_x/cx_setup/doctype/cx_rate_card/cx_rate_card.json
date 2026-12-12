@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:card_name",
+ "creation": "2026-12-12 23:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "card_name",
+  "service",
+  "from_zone",
+  "to_zone",
+  "cb_1",
+  "is_active",
+  "currency",
+  "slabs_section",
+  "slabs",
+  "additional_per_kg",
+  "additional_step",
+  "surcharges_section",
+  "fuel_pct",
+  "insurance_pct",
+  "cb_2",
+  "cod_pct",
+  "cod_min",
+  "remote_fee"
+ ],
+ "fields": [
+  {
+   "fieldname": "card_name",
+   "fieldtype": "Data",
+   "label": "Card Name",
+   "reqd": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "service",
+   "fieldtype": "Link",
+   "label": "Service",
+   "options": "CX Service",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "from_zone",
+   "fieldtype": "Link",
+   "label": "From Zone",
+   "options": "CX Zone",
+   "description": "Empty: any zone."
+  },
+  {
+   "fieldname": "to_zone",
+   "fieldtype": "Link",
+   "label": "To Zone",
+   "options": "CX Zone",
+   "description": "Empty: any zone."
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "slabs_section",
+   "fieldtype": "Section Break",
+   "label": "Weight Slabs"
+  },
+  {
+   "fieldname": "slabs",
+   "fieldtype": "Table",
+   "label": "Slabs",
+   "options": "CX Rate Slab",
+   "reqd": 1
+  },
+  {
+   "fieldname": "additional_per_kg",
+   "fieldtype": "Currency",
+   "label": "Each Extra Kg above the Last Slab",
+   "options": "currency"
+  },
+  {
+   "fieldname": "additional_step",
+   "fieldtype": "Float",
+   "label": "Charged per (kg)",
+   "default": "0.5"
+  },
+  {
+   "fieldname": "surcharges_section",
+   "fieldtype": "Section Break",
+   "label": "Surcharges"
+  },
+  {
+   "fieldname": "fuel_pct",
+   "fieldtype": "Percent",
+   "label": "Fuel Surcharge"
+  },
+  {
+   "fieldname": "insurance_pct",
+   "fieldtype": "Percent",
+   "label": "Insurance (% of Declared Value)"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cod_pct",
+   "fieldtype": "Percent",
+   "label": "COD Fee (%)"
+  },
+  {
+   "fieldname": "cod_min",
+   "fieldtype": "Currency",
+   "label": "Smallest COD Fee",
+   "options": "currency"
+  },
+  {
+   "fieldname": "remote_fee",
+   "fieldtype": "Currency",
+   "label": "Remote Area Fee",
+   "options": "currency"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "CX Setup",
+ "name": "CX Rate Card",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "CX Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "CX Operations",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "CX Hub Staff",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "CX Rider",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "CX Finance",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

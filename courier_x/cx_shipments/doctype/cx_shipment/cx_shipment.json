@@ -1,0 +1,575 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 23:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "awb",
+  "merchant",
+  "service",
+  "reference",
+  "cb_1",
+  "status",
+  "current_hub",
+  "sla_status",
+  "promised_date",
+  "booked_at",
+  "sender_section",
+  "sender_name",
+  "sender_phone",
+  "cb_2",
+  "sender_address",
+  "sender_city",
+  "sender_postcode",
+  "receiver_section",
+  "receiver_name",
+  "receiver_phone",
+  "receiver_email",
+  "cb_3",
+  "receiver_address",
+  "receiver_city",
+  "receiver_postcode",
+  "receiver_latitude",
+  "receiver_longitude",
+  "routing_section",
+  "origin_zone",
+  "destination_zone",
+  "cb_4",
+  "origin_hub",
+  "destination_hub",
+  "remote_area",
+  "pieces_section",
+  "pieces",
+  "actual_weight",
+  "volumetric_weight",
+  "cb_5",
+  "chargeable_weight",
+  "piece_count",
+  "money_section",
+  "cod_amount",
+  "declared_value",
+  "currency",
+  "cb_6",
+  "freight",
+  "surcharges",
+  "tax",
+  "total_charges",
+  "delivery_section",
+  "attempts",
+  "is_return",
+  "last_failure",
+  "delivery_run",
+  "cb_7",
+  "delivered_at",
+  "received_by",
+  "pod_photo",
+  "cod_collected",
+  "settlement_section",
+  "cod_remittance",
+  "billing_statement",
+  "charges_deducted",
+  "otp_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "awb",
+   "fieldtype": "Data",
+   "label": "AWB",
+   "read_only": 1,
+   "unique": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "merchant",
+   "fieldtype": "Link",
+   "label": "Merchant",
+   "options": "CX Merchant",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "service",
+   "fieldtype": "Link",
+   "label": "Service",
+   "options": "CX Service",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Merchant Reference",
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Booked\nPicked Up\nAt Hub\nIn Transit\nOut for Delivery\nDelivered\nFailed Attempt\nReturn to Origin\nReturned\nCancelled\nLost",
+   "default": "Booked",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "current_hub",
+   "fieldtype": "Link",
+   "label": "Current Hub",
+   "options": "CX Hub",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sla_status",
+   "fieldtype": "Select",
+   "label": "SLA",
+   "options": "\nOn Time\nAt Risk\nLate",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "promised_date",
+   "fieldtype": "Date",
+   "label": "Promised Date",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "booked_at",
+   "fieldtype": "Datetime",
+   "label": "Booked At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender_section",
+   "fieldtype": "Section Break",
+   "label": "Sender",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "sender_name",
+   "fieldtype": "Data",
+   "label": "Sender Name"
+  },
+  {
+   "fieldname": "sender_phone",
+   "fieldtype": "Data",
+   "label": "Sender Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sender_address",
+   "fieldtype": "Small Text",
+   "label": "Sender Address"
+  },
+  {
+   "fieldname": "sender_city",
+   "fieldtype": "Data",
+   "label": "Sender City"
+  },
+  {
+   "fieldname": "sender_postcode",
+   "fieldtype": "Data",
+   "label": "Sender Postcode"
+  },
+  {
+   "fieldname": "receiver_section",
+   "fieldtype": "Section Break",
+   "label": "Receiver"
+  },
+  {
+   "fieldname": "receiver_name",
+   "fieldtype": "Data",
+   "label": "Receiver Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "receiver_phone",
+   "fieldtype": "Data",
+   "label": "Receiver Phone",
+   "options": "Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "receiver_email",
+   "fieldtype": "Data",
+   "label": "Receiver Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "receiver_address",
+   "fieldtype": "Small Text",
+   "label": "Receiver Address",
+   "reqd": 1
+  },
+  {
+   "fieldname": "receiver_city",
+   "fieldtype": "Data",
+   "label": "Receiver City",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "receiver_postcode",
+   "fieldtype": "Data",
+   "label": "Receiver Postcode"
+  },
+  {
+   "fieldname": "receiver_latitude",
+   "fieldtype": "Float",
+   "label": "Receiver Latitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "receiver_longitude",
+   "fieldtype": "Float",
+   "label": "Receiver Longitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "routing_section",
+   "fieldtype": "Section Break",
+   "label": "Routing"
+  },
+  {
+   "fieldname": "origin_zone",
+   "fieldtype": "Link",
+   "label": "Origin Zone",
+   "options": "CX Zone",
+   "read_only": 1
+  },
+  {
+   "fieldname": "destination_zone",
+   "fieldtype": "Link",
+   "label": "Destination Zone",
+   "options": "CX Zone",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "origin_hub",
+   "fieldtype": "Link",
+   "label": "Origin Hub",
+   "options": "CX Hub"
+  },
+  {
+   "fieldname": "destination_hub",
+   "fieldtype": "Link",
+   "label": "Destination Hub",
+   "options": "CX Hub",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remote_area",
+   "fieldtype": "Check",
+   "label": "Remote Area",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pieces_section",
+   "fieldtype": "Section Break",
+   "label": "Pieces"
+  },
+  {
+   "fieldname": "pieces",
+   "fieldtype": "Table",
+   "label": "Pieces",
+   "options": "CX Shipment Piece",
+   "reqd": 1
+  },
+  {
+   "fieldname": "actual_weight",
+   "fieldtype": "Float",
+   "label": "Actual Weight",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "volumetric_weight",
+   "fieldtype": "Float",
+   "label": "Volumetric Weight",
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chargeable_weight",
+   "fieldtype": "Float",
+   "label": "Chargeable Weight",
+   "precision": "3",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "piece_count",
+   "fieldtype": "Int",
+   "label": "Piece Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "money_section",
+   "fieldtype": "Section Break",
+   "label": "COD and Charges"
+  },
+  {
+   "fieldname": "cod_amount",
+   "fieldtype": "Currency",
+   "label": "Cash on Delivery",
+   "options": "currency"
+  },
+  {
+   "fieldname": "declared_value",
+   "fieldtype": "Currency",
+   "label": "Declared Value",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "freight",
+   "fieldtype": "Currency",
+   "label": "Freight",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "surcharges",
+   "fieldtype": "Currency",
+   "label": "Surcharges",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax",
+   "fieldtype": "Currency",
+   "label": "Tax",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_charges",
+   "fieldtype": "Currency",
+   "label": "Total Charges",
+   "options": "currency",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "delivery_section",
+   "fieldtype": "Section Break",
+   "label": "Delivery"
+  },
+  {
+   "fieldname": "attempts",
+   "fieldtype": "Int",
+   "label": "Attempts",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "is_return",
+   "fieldtype": "Check",
+   "label": "Returning to the Sender",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_failure",
+   "fieldtype": "Link",
+   "label": "Last Failure",
+   "options": "CX Failure Reason",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "delivery_run",
+   "fieldtype": "Link",
+   "label": "Delivery Run",
+   "options": "CX Delivery Run",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivered_at",
+   "fieldtype": "Datetime",
+   "label": "Delivered At",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "received_by",
+   "fieldtype": "Data",
+   "label": "Received By",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pod_photo",
+   "fieldtype": "Attach Image",
+   "label": "Proof of Delivery",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cod_collected",
+   "fieldtype": "Currency",
+   "label": "COD Collected",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "settlement_section",
+   "fieldtype": "Section Break",
+   "label": "Settlement",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "cod_remittance",
+   "fieldtype": "Link",
+   "label": "COD Remittance",
+   "options": "CX COD Remittance",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "billing_statement",
+   "fieldtype": "Link",
+   "label": "Billing Statement",
+   "options": "CX Billing Statement",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "charges_deducted",
+   "fieldtype": "Check",
+   "label": "Charges Deducted from COD",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "otp_hash",
+   "fieldtype": "Data",
+   "label": "OTP Hash",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "CX Shipments",
+ "name": "CX Shipment",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "CX Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "CX Operations",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "CX Hub Staff",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "CX Rider",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "CX Finance",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "awb,reference,receiver_name,receiver_phone",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "awb",
+ "track_changes": 1
+}

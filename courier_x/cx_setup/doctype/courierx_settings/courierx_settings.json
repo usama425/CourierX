@@ -1,0 +1,198 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 23:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "company_name",
+  "awb_prefix",
+  "currency",
+  "cb_1",
+  "default_service",
+  "tax_pct",
+  "volumetric_divisor",
+  "weight_step",
+  "delivery_section",
+  "max_attempts",
+  "require_otp_for_cod",
+  "cb_2",
+  "notify_receivers",
+  "holidays",
+  "api_section",
+  "api_enabled",
+  "alerts_section",
+  "stuck_hours",
+  "cb_3",
+  "auto_remittances"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "company_name",
+   "fieldtype": "Data",
+   "label": "Company Name",
+   "default": "CourierX",
+   "description": "Shown on labels, the tracking page and emails."
+  },
+  {
+   "fieldname": "awb_prefix",
+   "fieldtype": "Data",
+   "label": "AWB Prefix",
+   "default": "CX",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_service",
+   "fieldtype": "Link",
+   "label": "Default Service",
+   "options": "CX Service"
+  },
+  {
+   "fieldname": "tax_pct",
+   "fieldtype": "Percent",
+   "label": "Tax on Charges (%)"
+  },
+  {
+   "fieldname": "volumetric_divisor",
+   "fieldtype": "Float",
+   "label": "Volumetric Divisor",
+   "default": "5000",
+   "description": "cm³ per kg: 5000 for courier, 6000 for some air lines."
+  },
+  {
+   "fieldname": "weight_step",
+   "fieldtype": "Float",
+   "label": "Round Chargeable Weight up to (kg)",
+   "default": "0.5"
+  },
+  {
+   "fieldname": "delivery_section",
+   "fieldtype": "Section Break",
+   "label": "Delivery"
+  },
+  {
+   "fieldname": "max_attempts",
+   "fieldtype": "Int",
+   "label": "Return to the Sender after (failed attempts)",
+   "default": "3"
+  },
+  {
+   "fieldname": "require_otp_for_cod",
+   "fieldtype": "Check",
+   "label": "Ask the Receiver for a Code on COD Deliveries",
+   "description": "The receiver gets a code by email when the parcel goes out; the rider enters it to deliver."
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notify_receivers",
+   "fieldtype": "Check",
+   "label": "Email Receivers When the Parcel Is Out for Delivery",
+   "default": "1"
+  },
+  {
+   "fieldname": "holidays",
+   "fieldtype": "Small Text",
+   "label": "Holidays",
+   "description": "Non-working days for promised dates, one date per line (YYYY-MM-DD)."
+  },
+  {
+   "fieldname": "api_section",
+   "fieldtype": "Section Break",
+   "label": "Merchant API"
+  },
+  {
+   "fieldname": "api_enabled",
+   "fieldtype": "Check",
+   "label": "Accept Shipments through the API",
+   "default": "1"
+  },
+  {
+   "fieldname": "alerts_section",
+   "fieldtype": "Section Break",
+   "label": "Alerts"
+  },
+  {
+   "fieldname": "stuck_hours",
+   "fieldtype": "Int",
+   "label": "Flag Shipments Not Scanned for (hours)",
+   "default": "48"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "auto_remittances",
+   "fieldtype": "Check",
+   "label": "Draft COD Remittances When a Merchant Is Due",
+   "default": "1"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-12 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "CX Setup",
+ "name": "CourierX Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "CX Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "CX Operations",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "CX Hub Staff",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "CX Finance",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

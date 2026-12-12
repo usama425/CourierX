@@ -3,7 +3,7 @@
 FLOW = {
 	"Booked": {"Picked Up", "At Hub", "Cancelled"},
 	"Picked Up": {"At Hub", "Cancelled"},
-	"At Hub": {"In Transit", "Out for Delivery", "At Hub", "Return to Origin", "Lost"},
+	"At Hub": {"In Transit", "Out for Delivery", "At Hub", "Return to Origin", "Returned", "Lost"},
 	"In Transit": {"At Hub", "Lost"},
 	"Out for Delivery": {"Delivered", "Failed Attempt"},
 	"Failed Attempt": {"Out for Delivery", "At Hub", "Return to Origin"},
