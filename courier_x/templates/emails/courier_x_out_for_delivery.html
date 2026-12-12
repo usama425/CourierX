@@ -1,0 +1,9 @@
+{% extends "templates/emails/courier_x_base.html" %}
+{% block content %}
+<h2 style="font-size: 20px; margin: 10px 0 8px;">{{ _("Your parcel is out for delivery") }}</h2>
+<p>{{ _("Hello {0}, parcel {1} from {2} is on its way to you today.").format(doc.receiver_name, doc.awb, doc.sender_name or _("the sender")) }}</p>
+{% if cod %}<p>{{ _("Please have {0} ready to pay in cash.").format(cod) }}</p>{% else %}{{ "" }}{% endif %}
+{% if otp %}<p>{{ _("Give the rider this delivery code:") }}</p>
+<p style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #4338ca;">{{ otp }}</p>{% else %}{{ "" }}{% endif %}
+{% with url=link, button=_("Track Your Parcel") %}{% include "templates/emails/courier_x_button.html" %}{% endwith %}
+{% endblock %}
