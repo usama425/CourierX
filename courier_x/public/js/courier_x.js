@@ -70,3 +70,19 @@ courier_x.table = (columns, rows, empty) => {
 		.join("");
 	return `<table class="cx-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
 };
+
+// call a whitelisted method of a saved document (from pages that do not hold the form)
+courier_x.doc_call = (doctype, name, method, args) =>
+	frappe.xcall("run_doc_method", { dt: doctype, dn: name, method, args: JSON.stringify(args || {}) });
+
+courier_x.track_url = (awb) => `/track?awb=${encodeURIComponent(awb)}`;
+
+courier_x.map_url = (s) =>
+	s.receiver_latitude && s.receiver_longitude
+		? `https://www.openstreetmap.org/?mlat=${s.receiver_latitude}&mlon=${s.receiver_longitude}#map=17/${s.receiver_latitude}/${s.receiver_longitude}`
+		: `https://www.openstreetmap.org/search?query=${encodeURIComponent([s.receiver_address, s.receiver_city].filter(Boolean).join(", "))}`;
+
+courier_x.camera = (on_scan) => {
+	if (!frappe.ui.Scanner) return frappe.msgprint(__("Camera scanning needs a newer Frappe."));
+	new frappe.ui.Scanner({ dialog: true, multiple: false, on_scan: (r) => on_scan(r.decodedText) });
+};
