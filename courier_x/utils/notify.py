@@ -75,7 +75,7 @@ def out_for_delivery(doc) -> None:
 	if not (cint(setting("notify_receivers", 1)) and doc.receiver_email):
 		return
 	cod = (
-		frappe.format_value(doc.cod_amount, {"fieldtype": "Currency", "options": doc.currency})
+		frappe.format_value(doc.cod_amount, {"fieldtype": "Currency"}, currency=doc.currency)
 		if flt(doc.cod_amount)
 		else None
 	)
@@ -137,7 +137,7 @@ def daily_alerts() -> dict:
 		fields=["name", "rider_name", "cod_in_hand", "currency"],
 	):
 		subject = _("{0} still holds {1} of COD").format(
-			r.rider_name, frappe.format_value(r.cod_in_hand, {"fieldtype": "Currency", "options": r.currency})
+			r.rider_name, frappe.format_value(r.cod_in_hand, {"fieldtype": "Currency"}, currency=r.currency)
 		)
 		if not already_alerted("CX Rider", r.name, subject):
 			alert(users_with(MANAGER, FINANCE), subject, "CX Rider", r.name)
