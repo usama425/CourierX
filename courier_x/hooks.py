@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "courier_x",
 		"logo": "/assets/courier_x/images/courierx-logo.svg",
 		"title": "CourierX",
-		"route": "/desk/courierx",
+		"route": "/app/courierx",
 		"has_permission": "courier_x.utils.roles.has_app_permission",
 	}
 ]
