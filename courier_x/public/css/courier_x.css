@@ -1,0 +1,44 @@
+/* CourierX desk styles */
+.cx-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.cx-kpi { display: block; padding: 14px 16px; border-radius: 10px; background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-color); text-decoration: none !important; }
+a.cx-kpi[href]:hover { border-color: var(--primary); }
+.cx-kpi-value { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.cx-kpi-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.cx-kpi.green .cx-kpi-value { color: var(--green-600); }
+.cx-kpi.orange .cx-kpi-value { color: var(--orange-600); }
+.cx-kpi.red .cx-kpi-value { color: var(--red-600); }
+.cx-kpi.blue .cx-kpi-value { color: var(--blue-600); }
+.cx-panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }
+.cx-panel h5 { margin: 0 0 10px; font-weight: 600; }
+.cx-table { width: 100%; font-size: 12.5px; }
+.cx-table th { color: var(--text-muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border-color); }
+.cx-table td { padding: 6px 8px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.cx-table .num { text-align: right; white-space: nowrap; }
+.cx-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cx-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .cx-grid-2, .cx-grid-3 { grid-template-columns: 1fr; } }
+.cx-muted { color: var(--text-muted); }
+.cx-empty { color: var(--text-muted); padding: 18px; text-align: center; }
+.cx-pass { color: var(--green-600); font-weight: 600; }
+.cx-fail { color: var(--red-600); font-weight: 600; }
+.cx-plan td { padding: 3px 10px 3px 0; }
+.cx-plan th { padding: 3px 10px 3px 0; color: var(--text-muted); font-weight: 500; }
+.cx-progress { height: 8px; border-radius: 4px; background: var(--subtle-fg); overflow: hidden; }
+.cx-progress > div { height: 100%; background: var(--primary); }
+.cx-progress.green > div { background: var(--green-500); }
+.cx-progress.orange > div { background: var(--orange-500); }
+.cx-progress.red > div { background: var(--red-500); }
+/* scanning station and rider app */
+.cx-scan { display: flex; gap: 8px; margin-bottom: 12px; }
+.cx-scan input { font-size: 18px; font-family: monospace; }
+.cx-feed { max-height: 420px; overflow-y: auto; }
+.cx-feed .cx-row { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid var(--border-color); font-size: 13px; }
+.cx-feed .cx-row.bad { background: var(--red-50, #fef2f2); }
+.cx-feed .cx-row.ok { background: var(--green-50, #f0fdf4); }
+.cx-rider { max-width: 640px; margin: 0 auto; }
+.cx-rider .cx-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.cx-rider .btn-lg { width: 100%; padding: 12px; margin-top: 8px; font-size: 16px; }
+.cx-stop { padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+.cx-stop:last-child { border-bottom: none; }
+.cx-stop .cx-awb { font-family: monospace; font-weight: 700; }
+.cx-cod { color: var(--orange-600); font-weight: 700; }
