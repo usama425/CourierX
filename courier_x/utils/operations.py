@@ -276,7 +276,7 @@ def deliver(
 	if flt(doc.cod_amount) and abs(flt(cod_collected) - flt(doc.cod_amount)) > 0.005:
 		frappe.throw(
 			_("Collect {0} in cash on delivery.").format(
-				frappe.format_value(doc.cod_amount, {"fieldtype": "Currency", "options": doc.currency})
+				frappe.format_value(doc.cod_amount, {"fieldtype": "Currency"}, currency=doc.currency)
 			)
 		)
 	now = now_datetime()
