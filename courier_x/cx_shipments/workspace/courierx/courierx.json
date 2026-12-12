@@ -1,0 +1,425 @@
+{
+ "charts": [
+  {
+   "chart_name": "CX Shipments Booked per Day",
+   "label": "Shipments Booked per Day"
+  },
+  {
+   "chart_name": "CX Deliveries per Day",
+   "label": "Deliveries per Day"
+  },
+  {
+   "chart_name": "CX Shipments by Status",
+   "label": "Shipments by Status"
+  },
+  {
+   "chart_name": "CX COD Collected per Day",
+   "label": "COD Collected per Day"
+  }
+ ],
+ "content": "[{\"id\": \"cxw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today</b></span>\", \"col\": 12}}, {\"id\": \"cxw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CX Shipments in Network\", \"col\": 4}}, {\"id\": \"cxw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CX Out for Delivery\", \"col\": 4}}, {\"id\": \"cxw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CX Delivered Today\", \"col\": 4}}, {\"id\": \"cxw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CX Late Shipments\", \"col\": 4}}, {\"id\": \"cxw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CX Returning to Sender\", \"col\": 4}}, {\"id\": \"cxw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"CX Pickups Pending\", \"col\": 4}}, {\"id\": \"cxw0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cxw0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Scan Station\", \"col\": 3}}, {\"id\": \"cxw0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rider App\", \"col\": 3}}, {\"id\": \"cxw0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shipments\", \"col\": 3}}, {\"id\": \"cxw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Manifests\", \"col\": 3}}, {\"id\": \"cxw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Runs\", \"col\": 3}}, {\"id\": \"cxw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Merchants\", \"col\": 3}}, {\"id\": \"cxw0000014\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cxw0000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"CX Shipments Booked per Day\", \"col\": 6}}, {\"id\": \"cxw0000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"CX Deliveries per Day\", \"col\": 6}}, {\"id\": \"cxw0000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"CX Shipments by Status\", \"col\": 6}}, {\"id\": \"cxw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"CX COD Collected per Day\", \"col\": 6}}, {\"id\": \"cxw0000019\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cxw0000020\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports and Masters</b></span>\", \"col\": 12}}, {\"id\": \"cxw0000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Shipments\", \"col\": 4}}, {\"id\": \"cxw0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"cxw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Billing\", \"col\": 4}}, {\"id\": \"cxw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"cxw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-12 23:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "stock",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "CourierX",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shipments",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Shipment",
+   "link_count": 0,
+   "link_to": "CX Shipment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Merchant",
+   "link_count": 0,
+   "link_to": "CX Merchant",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pickup Request",
+   "link_count": 0,
+   "link_to": "CX Pickup Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tracking Event",
+   "link_count": 0,
+   "link_to": "CX Tracking Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Scan Station",
+   "link_count": 0,
+   "link_to": "cx-scan-station",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rider App",
+   "link_count": 0,
+   "link_to": "cx-rider",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Manifest",
+   "link_count": 0,
+   "link_to": "CX Manifest",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delivery Run",
+   "link_count": 0,
+   "link_to": "CX Delivery Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Billing",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "COD Remittance",
+   "link_count": 0,
+   "link_to": "CX COD Remittance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Billing Statement",
+   "link_count": 0,
+   "link_to": "CX Billing Statement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CourierX Settings",
+   "link_count": 0,
+   "link_to": "CourierX Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Zone",
+   "link_count": 0,
+   "link_to": "CX Zone",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service",
+   "link_count": 0,
+   "link_to": "CX Service",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rate Card",
+   "link_count": 0,
+   "link_to": "CX Rate Card",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hub",
+   "link_count": 0,
+   "link_to": "CX Hub",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rider",
+   "link_count": 0,
+   "link_to": "CX Rider",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Failure Reason",
+   "link_count": 0,
+   "link_to": "CX Failure Reason",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 7,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Shipment Register",
+   "link_count": 0,
+   "link_to": "CX Shipment Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SLA Performance",
+   "link_count": 0,
+   "link_to": "CX SLA Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Delivery Performance",
+   "link_count": 0,
+   "link_to": "CX Delivery Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Failed Deliveries",
+   "link_count": 0,
+   "link_to": "CX Failed Deliveries",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Hub Throughput",
+   "link_count": 0,
+   "link_to": "CX Hub Throughput",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "COD Outstanding",
+   "link_count": 0,
+   "link_to": "CX COD Outstanding",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Merchant Revenue",
+   "link_count": 0,
+   "link_to": "CX Merchant Revenue",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-12 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "CX Shipments",
+ "name": "CourierX",
+ "number_cards": [
+  {
+   "label": "Shipments in Network",
+   "number_card_name": "CX Shipments in Network"
+  },
+  {
+   "label": "Out for Delivery",
+   "number_card_name": "CX Out for Delivery"
+  },
+  {
+   "label": "Delivered Today",
+   "number_card_name": "CX Delivered Today"
+  },
+  {
+   "label": "Late Shipments",
+   "number_card_name": "CX Late Shipments"
+  },
+  {
+   "label": "Returning to Sender",
+   "number_card_name": "CX Returning to Sender"
+  },
+  {
+   "label": "Pickups Pending",
+   "number_card_name": "CX Pickups Pending"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "CX Manager"
+  },
+  {
+   "role": "CX Operations"
+  },
+  {
+   "role": "CX Hub Staff"
+  },
+  {
+   "role": "CX Rider"
+  },
+  {
+   "role": "CX Finance"
+  }
+ ],
+ "sequence_id": 29.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Scan Station",
+   "link_to": "cx-scan-station",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Rider App",
+   "link_to": "cx-rider",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Shipments",
+   "link_to": "CX Shipment",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Manifests",
+   "link_to": "CX Manifest",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Delivery Runs",
+   "link_to": "CX Delivery Run",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Merchants",
+   "link_to": "CX Merchant",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "CourierX"
+}
