@@ -12,9 +12,10 @@ class CXCODRemittance(Document):
 
 	def on_submit(self):
 		billing.submit_remittance(self)
-		from courier_x.utils import notify
+		if not self.flags.no_email:
+			from courier_x.utils import notify
 
-		notify.remittance_sent(self)
+			notify.remittance_sent(self)
 
 	def on_cancel(self):
 		billing.cancel_remittance(self)
