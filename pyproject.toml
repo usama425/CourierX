@@ -4,12 +4,12 @@ authors = [
     { name = "Usama Abdullah", email = "uabdullah425@gmail.com" }
 ]
 description = "Courier and parcel operations: merchants and rate cards by zone, AWBs with check digits, chargeable weight, COD and insurance, pickups, hub scanning and line-haul manifests with reconciliation, rider delivery runs with route order, proof of delivery and OTP, failed attempts and returns, SLA tracking, COD remittances, billing statements, a public tracking page and a merchant API; ERPNext optional"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 readme = "README.md"
 license = { file = "license.txt" }
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=16.0.0" # Installed and managed by bench.
+    # "frappe~=14.0.0" # Installed and managed by bench.
 ]
 
 [build-system]
@@ -20,7 +20,7 @@ build-backend = "flit_core.buildapi"
 name = "courier_x"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
+frappe = ">=14.0.0,<15.0.0"
 
 [tool.ruff]
 line-length = 110

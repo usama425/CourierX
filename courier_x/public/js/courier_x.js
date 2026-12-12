@@ -1,7 +1,7 @@
 frappe.provide("courier_x");
 
 // where the desk lives: /desk from Frappe v16, /app before
-courier_x.desk = "/desk";
+courier_x.desk = "/app";
 
 courier_x.COLORS = {
 	Booked: "gray",
