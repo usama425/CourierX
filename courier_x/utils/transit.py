@@ -3,22 +3,27 @@
 from datetime import date, datetime, time, timedelta
 
 
-def resolve_zone(postcode: str | None, city: str | None, areas: list[dict]) -> str | None:
-	"""areas: [{"zone", "postcode_prefix", "city"}]. The longest matching postcode prefix wins; otherwise
-	a city match."""
+def match_area(postcode: str | None, city: str | None, areas: list[dict]) -> dict | None:
+	"""areas: [{"zone", "postcode_prefix", "city", "remote"}]. The longest matching postcode prefix wins;
+	otherwise a city match."""
 	pc = (postcode or "").replace(" ", "").upper()
 	best, best_len = None, -1
 	for a in areas:
 		prefix = (a.get("postcode_prefix") or "").replace(" ", "").upper()
 		if prefix and pc.startswith(prefix) and len(prefix) > best_len:
-			best, best_len = a["zone"], len(prefix)
+			best, best_len = a, len(prefix)
 	if best:
 		return best
 	c = (city or "").strip().lower()
 	for a in areas:
 		if c and (a.get("city") or "").strip().lower() == c:
-			return a["zone"]
+			return a
 	return None
+
+
+def resolve_zone(postcode: str | None, city: str | None, areas: list[dict]) -> str | None:
+	area = match_area(postcode, city, areas)
+	return area["zone"] if area else None
 
 
 def add_business_days(day: date, days: int, holidays: set | None = None, weekend: tuple = (6,)) -> date:
