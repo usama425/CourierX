@@ -32,11 +32,7 @@ def shipment_query(user=None):
 	rider = rider_only(user)
 	if not rider:
 		return ""
-	return (
-		"`tabCX Shipment`.delivery_run in (select name from `tabCX Delivery Run` where rider = {0})".format(
-			frappe.db.escape(rider)
-		)
-	)
+	return f"`tabCX Shipment`.delivery_run in (select name from `tabCX Delivery Run` where rider = {frappe.db.escape(rider)})"
 
 
 def has_run_permission(doc, ptype=None, user=None):
