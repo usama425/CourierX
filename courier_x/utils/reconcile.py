@@ -29,10 +29,7 @@ def order_stops(start, stops: list[dict]) -> list[dict]:
 	others = [s for s in stops if not (s.get("lat") and s.get("lng"))]
 	out, here = [], start
 	while located:
-		if here:
-			nxt = min(located, key=lambda s: haversine(here, (s["lat"], s["lng"])))
-		else:
-			nxt = located[0]
+		nxt = min(located, key=lambda s: haversine(here, (s["lat"], s["lng"]))) if here else located[0]
 		located.remove(nxt)
 		out.append(nxt)
 		here = (nxt["lat"], nxt["lng"])

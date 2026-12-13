@@ -269,7 +269,7 @@ def move(doc, status: str, hub=None, note=None, location=None, force=False, **va
 
 
 def cancel(doc, reason: str | None = None) -> None:
-	if doc.status not in ("Booked",):
+	if doc.status != "Booked":
 		frappe.throw(_("Only shipments not yet picked up can be cancelled."))
 	move(doc, "Cancelled", note=reason or _("Cancelled"))
 
