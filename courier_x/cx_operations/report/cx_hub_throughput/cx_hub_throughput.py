@@ -36,7 +36,7 @@ def execute(filters=None):
 	days = sorted({str(r.day) for r in rows})
 	chart = None
 	if days:
-		inbound = {d: 0 for d in days}
+		inbound = dict.fromkeys(days, 0)
 		for r in rows:
 			inbound[str(r.day)] += r.inbound
 		chart = {
