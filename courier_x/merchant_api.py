@@ -39,9 +39,8 @@ def merchant() -> str:
 def _pieces(pieces) -> list[dict]:
 	if isinstance(pieces, str):
 		pieces = json.loads(pieces)
-	out = []
-	for p in pieces or []:
-		out.append({k: p.get(k) for k in ("description", "qty", "weight", "length", "width", "height")})
+	fields = ("description", "qty", "weight", "length", "width", "height")
+	out = [{k: p.get(k) for k in fields} for p in pieces or []]
 	if not out:
 		frappe.throw(_("Send at least one piece with a weight or dimensions."))
 	return out
